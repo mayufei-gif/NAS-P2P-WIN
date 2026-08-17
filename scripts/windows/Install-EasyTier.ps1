@@ -12,7 +12,7 @@ if (Test-Path -LiteralPath $exe) {
     return
 }
 New-Item -ItemType Directory -Force -Path (Split-Path $exe) | Out-Null
-$url = 'https://github.com/EasyTier/EasyTier/releases/download/v2.6.4/easytier-windows-x86_64.zip'
+$url = 'https://github.com/EasyTier/EasyTier/releases/download/v2.6.4/easytier-windows-x86_64-v2.6.4.zip'
 $zip = Join-Path $env:TEMP 'easytier-v2.6.4.zip'
 $tmp = Join-Path $env:TEMP 'easytier-v2.6.4-extract'
 Invoke-WebRequest -Uri $url -OutFile $zip
@@ -24,4 +24,3 @@ Copy-Item -LiteralPath ($found | Where-Object Name -eq 'easytier-core.exe').Full
 Copy-Item -LiteralPath ($found | Where-Object Name -eq 'easytier-cli.exe').FullName -Destination $cli -Force
 if ((& $exe --version 2>$null | Select-Object -First 1) -notmatch [regex]::Escape($version)) { throw 'Downloaded binary failed pinned version check.' }
 Write-Host '[PASS] EasyTier installed'
-
