@@ -49,7 +49,8 @@ ssh nas-et
   interface and gateway, avoiding Surfshark's OpenVPN DCO path.
 - Repair is one-shot. There is no watchdog, timer, repetition interval, or
   periodic polling.
-- Scheduled tasks use Logon and SessionUnlock triggers only.
+- Scheduled tasks use Logon and SessionUnlock triggers only, under the
+  installing user so the secret file and SSH profile remain available.
 - Tailscale remains the fallback path:
   `ssh yma648692gmail.com@100.78.3.45`
 
@@ -76,4 +77,3 @@ The repository contains automation and local static checks. A clean clone
 cannot honestly prove the live NAS peer state, P2P path, reboot behavior, or
 file-transfer throughput without executing the tests against the real NAS.
 Those checks are reported as `NOT_RUN` until performed.
-

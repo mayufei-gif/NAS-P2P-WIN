@@ -4,14 +4,12 @@ $ErrorActionPreference = 'Stop'
 $OutputEncoding = [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
 $task = 'EasyTier-P2P-Startup'
 $repair = Join-Path $RepoRoot 'repair.ps1'
-$action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$repair`""
-$principal = New-ScheduledTaskPrincipal -UserId 'SYSTEM' -RunLevel Highest
+$userSid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
 $xml = @"
 <?xml version="1.0" encoding="UTF-16"?>
 <Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
-  <RegistrationInfo><Description>One-shot EasyTier route repair at startup, logon, and session unlock.</Description></RegistrationInfo>
+  <RegistrationInfo><Description>One-shot EasyTier route repair at logon and session unlock.</Description></RegistrationInfo>
   <Triggers>
-    <BootTrigger><Enabled>true</Enabled></BootTrigger>
     <LogonTrigger><Enabled>true</Enabled></LogonTrigger>
     <EventTrigger>
       <Enabled>true</Enabled>
@@ -19,7 +17,7 @@ $xml = @"
     </EventTrigger>
   </Triggers>
   <Principals>
-    <Principal id="Author"><UserId>S-1-5-18</UserId><RunLevel>HighestAvailable</RunLevel></Principal>
+    <Principal id="Author"><UserId>$userSid</UserId><LogonType>InteractiveToken</LogonType><RunLevel>HighestAvailable</RunLevel></Principal>
   </Principals>
   <Settings>
     <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
@@ -40,4 +38,4 @@ $xmlPath = Join-Path $env:TEMP 'EasyTier-P2P-Startup.xml'
 $xml | Set-Content -LiteralPath $xmlPath -Encoding unicode
 Register-ScheduledTask -TaskName $task -Xml (Get-Content -LiteralPath $xmlPath -Raw) -Force | Out-Null
 Remove-Item -LiteralPath $xmlPath -Force -ErrorAction SilentlyContinue
-Write-Host '[PASS] Logon/Startup/SessionUnlock event task installed; no repetition interval'
+Write-Host '[PASS] Logon/SessionUnlock event task installed for the current user; no repetition interval'
