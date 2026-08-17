@@ -46,8 +46,8 @@ The following require execution on the actual machines and are not claimed:
 
 - KVM VM interface, gateway, firewall, NAT, and systemd runtime state.
 - NAS Docker TUN, capabilities, host networking, and existing container state.
-- Windows 10/11 or Windows 7 P2P success, relay selection, SSH stability,
-  throughput, reboot persistence, or Surfshark Bypasser behavior.
+- Windows 10/11 or Windows 7 P2P success, relay selection, SSH/SFTP
+  stability, throughput, reboot persistence, or Surfshark Bypasser behavior.
 - macOS launchd, VPN split routing, or runtime P2P.
 
 The old low-latency Docker-host result must not be used as evidence for the

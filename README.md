@@ -69,6 +69,17 @@ Windows 7 SP1 x64:
 powershell.exe -ExecutionPolicy Bypass -File .\windows-legacy\setup-win7.ps1
 ```
 
+For the Win7 file-transfer use case, Surfshark is not required. The intended
+path is only:
+
+```text
+Win7 EasyTier virtual IP -> NAS EasyTier 10.201.0.3 -> SSH/SFTP
+```
+
+Use `ssh`/`scp` if an SSH client is already installed, or an SSH/SFTP client
+such as PuTTY/PSCP. Do not use the Windows 10/11 Surfshark Bypasser step on
+Win7.
+
 Ubuntu/Debian:
 
 ```bash
@@ -76,8 +87,10 @@ sudo ./linux/setup-linux.sh
 ```
 
 All adapters target the same NAS `10.201.0.3` and produce the same final
-command: `ssh nas-et`. Platform-specific installation and event mechanisms are
-documented in [`docs/PLATFORMS.md`](docs/PLATFORMS.md).
+command: `ssh nas-et` when OpenSSH is available. On Win7 without OpenSSH, use
+PuTTY/PSCP with host `10.201.0.3`, port `22`, and the configured NAS user.
+Platform-specific installation and event mechanisms are documented in
+[`docs/PLATFORMS.md`](docs/PLATFORMS.md).
 
 ## Repository Scope
 

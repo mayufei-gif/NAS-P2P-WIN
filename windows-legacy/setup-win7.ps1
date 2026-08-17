@@ -2,6 +2,7 @@
 param([string]$SecretFile)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$sshExe = Get-Command ssh.exe -ErrorAction SilentlyContinue
 $os = Get-WmiObject Win32_OperatingSystem
 if ($os.Caption -notmatch 'Windows 7' -or $os.ServicePackMajorVersion -lt 1) { throw 'Windows 7 SP1 is required.' }
 foreach ($kb in @('KB3063858','KB4474419')) {
@@ -41,6 +42,11 @@ Host nas-et
 # END NAS-EASYTIER-P2P
 "@
 Set-Content "$env:USERPROFILE\.ssh\config" $sshConfig -Encoding utf8
+if ($sshExe) {
+    Write-Host '[PASS] OpenSSH detected; alias nas-et configured'
+} else {
+    Write-Warning 'OpenSSH ssh.exe not found. EasyTier setup continues; use PuTTY/PSCP or install an SSH client separately.'
+}
 
 $configPath = Join-Path $env:ProgramData 'EasyTier-P2P\win7-client.toml'
 New-Item -ItemType Directory -Force (Split-Path $configPath) | Out-Null
