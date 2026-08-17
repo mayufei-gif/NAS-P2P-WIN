@@ -2,8 +2,8 @@
 
 Windows + Surfshark + EasyTier P2P + NAS + Tailscale fallback.
 
-This repository turns the verified `ET-P2P-20260816` setup into a repeatable,
-reviewable Windows deployment. It does not replace Tailscale, change the
+This repository turns the reviewed `ET-P2P-20260816` design into a repeatable,
+reviewable multi-platform deployment. It does not replace Tailscale, change the
 Windows default gateway, install a VM, or modify NAS Docker automatically.
 
 ## Quick Start
@@ -37,10 +37,11 @@ After setup:
 ssh nas-et
 ```
 
-## Design
+## Design Boundary
 
 - Windows EasyTier is pinned to `2.6.4-8428a89d`.
-- NAS remains one long-running Docker node at `10.201.0.3`.
+- The Linux-side role can be either the NAS host Docker node or a separate KVM
+  Ubuntu/Debian VM. These are separate deployment paths.
 - Windows clients use EasyTier DHCP; the NAS keeps its fixed address.
 - P2P is preferred. Relay fallback is allowed; `--p2p-only` is not used.
 - Only EasyTier routes are managed. No `0.0.0.0/0`, `0.0.0.0/1`, or
@@ -54,6 +55,30 @@ ssh nas-et
 - Tailscale remains the fallback path:
   `ssh yma648692gmail.com@100.78.3.45`
 
+## Platform Quick Start
+
+Windows 10/11:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup.ps1
+```
+
+Windows 7 SP1 x64:
+
+```powershell
+powershell.exe -ExecutionPolicy Bypass -File .\windows-legacy\setup-win7.ps1
+```
+
+Ubuntu/Debian:
+
+```bash
+sudo ./linux/setup-linux.sh
+```
+
+All adapters target the same NAS `10.201.0.3` and produce the same final
+command: `ssh nas-et`. Platform-specific installation and event mechanisms are
+documented in [`docs/PLATFORMS.md`](docs/PLATFORMS.md).
+
 ## Repository Scope
 
 `setup.ps1` installs/configures the Windows side and pauses for Surfshark.
@@ -62,8 +87,10 @@ ssh nas-et
 UDP, and SSH checks pass.
 `uninstall.ps1` removes only project-owned state by default.
 
-NAS rebuild examples are documentation only. Do not rebuild the verified NAS
-container unless you have a backup and an explicit rollback plan.
+NAS Docker rebuild examples are documentation only. Do not rebuild the
+existing NAS container unless you have a backup and an explicit rollback plan.
+The KVM Linux adapter is a template until the actual VM is inspected and
+tested.
 
 ## Security
 
