@@ -1,0 +1,13 @@
+# Copy to %ProgramData%\EasyTier-P2P\config\client.toml after setup.
+# Keep the network secret in %USERPROFILE%\.easytier_secret, never here.
+network_name = "ET-P2P-20260816"
+dhcp = true
+private_mode = true
+latency_first = true
+peers = ["tcp://39.108.52.138:11010"]
+stun_servers = ["stun.easytier.cn"]
+listeners = ["tcp://0.0.0.0:11010", "udp://0.0.0.0:11010"]
+rpc_portal = "127.0.0.1:15888"
+manual_routes = ["10.201.0.0/24"]
+no_exit_node = true
+

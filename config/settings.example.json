@@ -1,0 +1,18 @@
+{
+  "networkName": "ET-P2P-20260816",
+  "nasVirtualIp": "10.201.0.3",
+  "nasSshUser": "yma648692gmail.com",
+  "bootstrapPeers": [
+    "tcp://39.108.52.138:11010"
+  ],
+  "knownStunFallbacks": [
+    "211.159.178.231",
+    "47.115.208.211",
+    "43.228.79.100"
+  ],
+  "easytierVersion": "2.6.4-8428a89d",
+  "nasImageReference": "ghcr.io/easytier/easytier:v2.6.4",
+  "allowRelayFallback": true,
+  "enablePeriodicPolling": false
+}
+

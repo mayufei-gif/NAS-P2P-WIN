@@ -1,0 +1,11 @@
+.easytier_secret
+*.secret
+secrets/
+*.log
+config.local.*
+.env
+.env.*
+*.tmp
+*.bak
+dist/
+

@@ -1,0 +1,8 @@
+network_name = "ET-P2P-20260816"
+ipv4 = "10.201.0.3"
+private_mode = true
+latency_first = true
+peers = ["tcp://39.108.52.138:11010"]
+listeners = ["tcp://0.0.0.0:11010", "udp://0.0.0.0:11010"]
+proxy_networks = ["192.168.86.0/24"]
+
